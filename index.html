@@ -7,33 +7,52 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
-    background:linear-gradient(160deg,#FFF5F7,#FBF7EF);color:#2C211C;line-height:1.7;
+    background:linear-gradient(160deg,#FFF5F7,#FBF7EF 55%,#F6EFE0);color:#2C211C;line-height:1.7;
     min-height:100vh;padding:48px 20px}
-  .wrap{max-width:960px;margin:0 auto}
-  header{text-align:center;margin-bottom:40px}
+  .wrap{max-width:1000px;margin:0 auto}
+  header{text-align:center;margin-bottom:44px}
   .badge{display:inline-block;background:#fff;border:1px solid #E4D2B3;color:#B98A36;
     font-weight:700;font-size:13px;letter-spacing:2px;padding:6px 18px;border-radius:999px}
-  h1{font-size:clamp(26px,5vw,40px);font-weight:900;margin:16px 0 10px;letter-spacing:1px}
+  h1{font-size:clamp(26px,5vw,42px);font-weight:900;margin:16px 0 10px;letter-spacing:1px}
   header p{color:#675850;font-size:16px}
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:8px}
-  .card{background:#fff;border:1px solid #f0e3e7;border-radius:22px;padding:28px;
-    box-shadow:0 10px 30px rgba(44,33,28,.08);display:flex;flex-direction:column;
-    transition:transform .18s,box-shadow .18s}
-  .card:hover{transform:translateY(-6px);box-shadow:0 16px 38px rgba(44,33,28,.14)}
-  .tag{font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;align-self:flex-start;margin-bottom:14px}
-  .t-pink{background:#FFF5F7;color:#C64B69} .t-gold{background:#FBF3E4;color:#B98A36}
-  .card h2{font-size:21px;font-weight:900}
-  .card p{color:#675850;font-size:14.5px;margin:8px 0 20px;flex:1}
-  .card .meta{font-size:12px;color:#94867c;margin-bottom:16px}
-  a.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;
-    background:#06CE78;color:#06331f;font-weight:800;text-decoration:none;
-    padding:13px 22px;border-radius:12px;transition:transform .16s,box-shadow .16s;
-    box-shadow:0 8px 18px rgba(6,206,120,.26)}
+
+  /* entry area = one theme group */
+  .zone{background:#fff;border:1px solid #efe4d9;border-radius:26px;padding:30px;margin-bottom:28px;
+    box-shadow:0 12px 34px rgba(44,33,28,.08)}
+  .zone.cat{border-top:6px solid #F7A7B7}
+  .zone.libai{border-top:6px solid #B98A36}
+  .zone-head{display:flex;align-items:center;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+  .zone-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;flex:0 0 auto}
+  .cat .zone-ic{background:#FFF5F7}
+  .libai .zone-ic{background:#FBF3E4}
+  .zone-head h2{font-size:23px;font-weight:900}
+  .zone-head .cnt{font-size:12px;font-weight:800;color:#94867c;background:#f4efe7;
+    padding:3px 10px;border-radius:999px;margin-left:auto}
+  .zone-desc{color:#675850;font-size:14.5px;margin:0 0 20px 66px}
+
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .opt{border:1px solid #eee2e6;border-radius:18px;padding:22px;display:flex;flex-direction:column;
+    background:#fffdfb;transition:transform .16s,box-shadow .16s,border-color .16s}
+  .opt:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(44,33,28,.12)}
+  .cat .opt:hover{border-color:#F7A7B7}
+  .libai .opt:hover{border-color:#B98A36}
+  .opt .tag{align-self:flex-start;font-size:11px;font-weight:800;padding:4px 11px;border-radius:999px;margin-bottom:12px}
+  .cat .opt .tag{background:#FFF5F7;color:#C64B69}
+  .libai .opt .tag{background:#FBF3E4;color:#B98A36}
+  .opt h3{font-size:18px;font-weight:900}
+  .opt p{color:#675850;font-size:13.5px;margin:7px 0 16px;flex:1}
+  a.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;
+    font-weight:800;padding:12px 18px;border-radius:12px;transition:transform .16s,box-shadow .16s}
+  .cat a.btn{background:#006B35;color:#fff;box-shadow:0 8px 18px rgba(0,107,53,.24)}
+  .libai a.btn{background:#9E231F;color:#fff;box-shadow:0 8px 18px rgba(158,35,31,.24)}
   a.btn:hover{transform:translateY(-2px)}
-  a.btn.alt{background:#fff;color:#2C211C;border:1.5px solid #E4D2B3;box-shadow:none}
-  .row{display:flex;gap:10px;flex-wrap:wrap}
-  footer{text-align:center;color:#94867c;font-size:13px;margin-top:44px}
-  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+
+  footer{text-align:center;color:#94867c;font-size:13px;margin-top:36px}
+  @media(max-width:640px){
+    .opts{grid-template-columns:1fr}
+    .zone-desc{margin-left:0}
+    body{padding:32px 16px}
+  }
 </style>
 </head>
 <body>
@@ -41,32 +60,56 @@
     <header>
       <span class="badge">RWD LANDING PAGES</span>
       <h1>逗貓棒 × 李白・字大寶</h1>
-      <p>兩組完整 RWD Landing Page 作品，點選即可線上瀏覽。</p>
+      <p>兩組主題、四個版本，依主題分區收錄，點選即可線上瀏覽。</p>
     </header>
 
-    <div class="grid">
-      <div class="card">
-        <span class="tag t-pink">貓咪互動逗貓棒</span>
-        <h2>🐾 CAT TEASER WAND</h2>
-        <p>DTC 募資型商品頁：Hero 影片、痛點、產品主張、4 大亮點、規格、情境、方案卡。</p>
-        <div class="meta">影片＋外部圖片版（載入較快）</div>
-        <div class="row">
-          <a class="btn" href="cat-teaser-wand.html">開啟頁面</a>
-          <a class="btn alt" href="cat-teaser-wand-standalone.html">單檔自帶圖版</a>
+    <!-- ENTRY AREA 1: 逗貓棒 -->
+    <section class="zone cat">
+      <div class="zone-head">
+        <div class="zone-ic">🐾</div>
+        <h2>貓咪互動逗貓棒</h2>
+        <span class="cnt">2 個版本</span>
+      </div>
+      <p class="zone-desc">DTC 募資型商品頁：Hero 影片、痛點、產品主張、4 大亮點、規格、情境、方案卡。</p>
+      <div class="opts">
+        <div class="opt">
+          <span class="tag">版本 A · 影片＋圖片</span>
+          <h3>標準版</h3>
+          <p>圖片與影片為外部檔案，載入較快、檔案較小。</p>
+          <a class="btn" href="cat-teaser-wand.html">開啟頁面 →</a>
+        </div>
+        <div class="opt">
+          <span class="tag">版本 B · 單一檔案</span>
+          <h3>自帶圖版（standalone）</h3>
+          <p>所有圖片與影片 base64 內嵌，單檔即可離線開啟。</p>
+          <a class="btn" href="cat-teaser-wand-standalone.html">開啟頁面 →</a>
         </div>
       </div>
+    </section>
 
-      <div class="card">
-        <span class="tag t-gold">誠徵人類奴隸</span>
-        <h2>👑 李白・字大寶</h2>
-        <p>募資頁骨架的幽默貓咪主題：6 種人格模組、供奉方案、宮廷守則、風險與挑戰。</p>
-        <div class="meta">單一 HTML，圖片內嵌（可直接下載）</div>
-        <div class="row">
-          <a class="btn" href="libai.html">開啟頁面</a>
-          <a class="btn alt" href="libai-dabao-fullres.html">高解析版</a>
+    <!-- ENTRY AREA 2: 李白 -->
+    <section class="zone libai">
+      <div class="zone-head">
+        <div class="zone-ic">👑</div>
+        <h2>李白・字大寶</h2>
+        <span class="cnt">2 個版本</span>
+      </div>
+      <p class="zone-desc">募資頁骨架的幽默貓咪主題：6 種人格模組、供奉方案、宮廷守則、風險與挑戰。</p>
+      <div class="opts">
+        <div class="opt">
+          <span class="tag">版本 A · 標準</span>
+          <h3>標準版</h3>
+          <p>圖片內嵌，檔案較小、載入較快的單一 HTML。</p>
+          <a class="btn" href="libai.html">開啟頁面 →</a>
+        </div>
+        <div class="opt">
+          <span class="tag">版本 B · 高解析</span>
+          <h3>高解析版（full-res）</h3>
+          <p>採用較高解析度圖片內嵌，畫質更細緻、檔案較大。</p>
+          <a class="btn" href="libai-dabao-fullres.html">開啟頁面 →</a>
         </div>
       </div>
-    </div>
+    </section>
 
     <footer>© 2026 · Landing Page 作品集 · 由 GitHub Pages 提供瀏覽</footer>
   </div>
