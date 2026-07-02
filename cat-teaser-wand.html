@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAT TEASER WAND｜揮一揮，立刻喚醒貓咪狩獵本能</title>
+<style>
+  :root{
+    --pink:#F7A7B7;
+    --pink-soft:#FFF5F7;
+    --green:#006B35;
+    --green-soft:#E9F6EF;
+    --ink:#111827;
+    --gray:#64748B;
+    --white:#ffffff;
+    --radius:22px;
+    --radius-lg:32px;
+    --shadow:0 10px 30px rgba(17,24,39,.08);
+    --shadow-soft:0 6px 18px rgba(247,167,183,.18);
+    --maxw:1200px;
+    --header-h:68px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Segoe UI",system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{text-decoration:none;color:inherit}
+  .container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  section{scroll-margin-top:calc(var(--header-h) + 12px)}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--green);color:#fff;font-weight:700;
+    padding:14px 30px;border-radius:999px;border:none;cursor:pointer;
+    font-size:16px;transition:transform .18s ease,box-shadow .18s ease,background .18s;
+    box-shadow:0 8px 20px rgba(0,107,53,.25);
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,107,53,.32);background:#00572b}
+  .btn-lg{padding:18px 42px;font-size:18px}
+  .btn-ghost{background:#fff;color:var(--green);border:2px solid var(--green);box-shadow:none}
+  .btn-ghost:hover{background:var(--green-soft)}
+
+  /* ---------- section headings ---------- */
+  .eyebrow{display:inline-block;background:var(--green-soft);color:var(--green);
+    font-weight:700;font-size:14px;padding:6px 16px;border-radius:999px;margin-bottom:16px}
+  .sec-title{font-size:clamp(26px,3.4vw,40px);font-weight:800;line-height:1.3;letter-spacing:.3px}
+  .sec-sub{color:var(--gray);font-size:clamp(15px,1.6vw,18px);margin-top:14px;max-width:640px}
+  .center{text-align:center}
+  .center .sec-sub{margin-left:auto;margin-right:auto}
+  .highlight{color:var(--pink)}
+  .pad{padding:88px 0}
+  .pad-sm{padding:64px 0}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);border-bottom:1px solid #f1e4e8;height:var(--header-h);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:100%}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:1px}
+  .brand .paw{width:32px;height:32px;background:var(--pink);border-radius:50%;
+    display:grid;place-items:center;color:#fff;font-size:18px}
+  .menu{display:flex;align-items:center;gap:28px;list-style:none}
+  .menu a{font-size:15px;color:#374151;font-weight:600;transition:color .15s}
+  .menu a:hover{color:var(--pink)}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+  .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+  .hamburger span{width:24px;height:2.5px;background:var(--ink);border-radius:2px;transition:.25s}
+
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(180deg,var(--pink-soft),#fff);overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:76px 0 84px}
+  .hero-video{position:relative;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);
+    background:#000;aspect-ratio:1/1}
+  .hero-video video{width:100%;height:100%;object-fit:cover;display:block}
+  .hero h1{font-size:clamp(30px,4.4vw,52px);font-weight:900;line-height:1.22;letter-spacing:.5px}
+  .hero h1 .highlight{display:inline-block}
+  .hero p.lead{color:#374151;font-size:clamp(16px,1.8vw,19px);margin-top:20px;max-width:520px}
+  .hero-cta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+  .stats{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .stat{flex:1;min-width:120px;background:#fff;border:1px solid #f4e2e7;border-radius:18px;
+    padding:16px 18px;box-shadow:var(--shadow-soft)}
+  .stat b{display:block;font-size:clamp(22px,2.6vw,30px);color:var(--pink);font-weight:900;line-height:1.1}
+  .stat span{font-size:13px;color:var(--gray)}
+
+  /* ---------- pain ---------- */
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .pain-card{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid #f3eef0;
+    box-shadow:var(--shadow-soft);transition:transform .2s}
+  .pain-card:hover{transform:translateY(-6px)}
+  .pain-card .ph{aspect-ratio:1/1;overflow:hidden}
+  .pain-card .ph img{width:100%;height:100%;object-fit:cover}
+  .pain-card .tx{padding:18px 20px 22px}
+  .pain-card .tag{display:inline-block;background:#fdeef1;color:var(--pink);font-weight:700;
+    font-size:12px;padding:4px 12px;border-radius:999px;margin-bottom:8px}
+  .pain-card h3{font-size:18px;font-weight:800}
+  .pain-card p{color:var(--gray);font-size:14px;margin-top:6px}
+
+  /* ---------- solution ---------- */
+  .solution{background:var(--pink-soft)}
+  .sol-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:44px}
+  .sol-img{background:#fff;border-radius:var(--radius-lg);padding:30px;box-shadow:var(--shadow);position:relative}
+  .sol-img img{margin:0 auto;max-height:440px;width:auto}
+  .callouts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .callout{background:#fff;border:1px solid #f3e2e7;border-radius:16px;padding:16px 18px;box-shadow:var(--shadow-soft)}
+  .callout .ic{width:40px;height:40px;border-radius:12px;background:var(--pink-soft);display:grid;place-items:center;font-size:20px;margin-bottom:8px}
+  .callout h4{font-size:16px;font-weight:800}
+  .callout p{font-size:13px;color:var(--gray);margin-top:4px}
+  .flowline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:28px}
+  .flowline .step{background:#fff;border:2px solid var(--pink);color:var(--pink);font-weight:800;
+    padding:10px 20px;border-radius:999px;font-size:15px}
+  .flowline .arrow{color:var(--pink);font-weight:900;font-size:20px}
+
+  /* ---------- features ---------- */
+  .feat-card{background:#fff;border-radius:var(--radius);padding:32px 26px;text-align:center;
+    border:1px solid #f2edef;box-shadow:var(--shadow-soft);transition:transform .2s,box-shadow .2s}
+  .feat-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .feat-card .badge{width:74px;height:74px;border-radius:50%;background:var(--pink-soft);
+    display:grid;place-items:center;margin:0 auto 18px;font-size:34px}
+  .feat-card h3{font-size:19px;font-weight:800}
+  .feat-card p{color:var(--gray);font-size:14px;margin-top:8px}
+
+  /* ---------- spec ---------- */
+  .spec{background:var(--green-soft)}
+  .spec-wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;margin-top:40px}
+  .spec-img{background:#fff;border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow)}
+  .spec-list{display:flex;flex-direction:column;gap:16px}
+  .spec-item{background:#fff;border-radius:18px;padding:20px 24px;box-shadow:var(--shadow-soft);
+    display:flex;align-items:center;gap:18px}
+  .spec-item .n{font-size:30px;font-weight:900;color:var(--green);line-height:1;white-space:nowrap}
+  .spec-item .l b{display:block;font-size:16px;font-weight:800}
+  .spec-item .l span{font-size:13px;color:var(--gray)}
+
+  /* ---------- scenario ---------- */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .scene-card{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-soft);
+    background:#fff;border:1px solid #f2edef;transition:transform .2s}
+  .scene-card:hover{transform:translateY(-6px)}
+  .scene-card .ph{aspect-ratio:4/3;overflow:hidden}
+  .scene-card .ph img{width:100%;height:100%;object-fit:cover}
+  .scene-card .tx{padding:20px 22px 24px}
+  .scene-card .num{color:var(--pink);font-weight:900;font-size:14px}
+  .scene-card h3{font-size:19px;font-weight:800;margin-top:4px}
+  .scene-card p{color:var(--gray);font-size:14px;margin-top:8px}
+
+  /* ---------- why love ---------- */
+  .love{background:var(--pink-soft)}
+  .love-wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:center;margin-top:40px}
+  .love-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .lf{background:#fff;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-soft);text-align:center}
+  .lf .ph{aspect-ratio:1/1;overflow:hidden}
+  .lf .ph img{width:100%;height:100%;object-fit:cover}
+  .lf .cap{padding:12px 8px 16px}
+  .lf .cap b{font-size:15px;font-weight:800}
+  .lf .cap span{display:block;font-size:12px;color:var(--pink);font-weight:700;margin-bottom:2px}
+  .benefits{display:flex;flex-direction:column;gap:14px}
+  .benefit{background:#fff;border-radius:16px;padding:16px 20px;box-shadow:var(--shadow-soft);
+    display:flex;align-items:center;gap:12px;font-weight:700}
+  .benefit .dot{width:30px;height:30px;border-radius:50%;background:var(--green-soft);color:var(--green);
+    display:grid;place-items:center;flex:0 0 auto}
+
+  /* ---------- pricing layout ---------- */
+  .buy-layout{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:start}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .plan{background:#fff;border:2px solid #f0e3e7;border-radius:var(--radius);padding:26px 22px;
+    box-shadow:var(--shadow-soft);position:relative;transition:transform .2s,border-color .2s}
+  .plan:hover{transform:translateY(-6px);border-color:var(--pink)}
+  .plan.featured{border-color:var(--pink);box-shadow:0 16px 34px rgba(247,167,183,.3)}
+  .plan .flag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--pink);
+    color:#fff;font-weight:800;font-size:12px;padding:5px 16px;border-radius:999px;white-space:nowrap}
+  .plan h3{font-size:19px;font-weight:800}
+  .plan .price{font-size:34px;font-weight:900;color:var(--ink);margin:10px 0 2px}
+  .plan .price small{font-size:15px;color:var(--gray);font-weight:600}
+  .plan .was{color:var(--gray);text-decoration:line-through;font-size:14px}
+  .plan ul{list-style:none;margin:16px 0 22px;display:flex;flex-direction:column;gap:9px}
+  .plan li{font-size:14px;color:#374151;display:flex;gap:8px;align-items:flex-start}
+  .plan li::before{content:"✓";color:var(--green);font-weight:900;flex:0 0 auto}
+  .plan .btn{width:100%}
+
+  /* sticky side card */
+  .buy-side{position:sticky;top:calc(var(--header-h) + 20px)}
+  .side-card{background:linear-gradient(180deg,#fff,var(--pink-soft));border:1px solid #f2dbe1;
+    border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow);text-align:center}
+  .side-card img{border-radius:16px;margin:0 auto 16px;max-height:200px;width:auto}
+  .side-card h4{font-size:18px;font-weight:800}
+  .side-card .p{font-size:30px;font-weight:900;color:var(--pink);margin:8px 0}
+  .side-card .note{font-size:13px;color:var(--gray);margin-top:12px}
+  .side-card .btn{width:100%;margin-top:14px}
+
+  /* ---------- risk ---------- */
+  .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+  .info-card{background:#fff;border:1px solid #eef2f4;border-radius:var(--radius);padding:28px 26px;box-shadow:var(--shadow-soft)}
+  .info-card .ic{width:52px;height:52px;border-radius:14px;background:var(--green-soft);color:var(--green);
+    display:grid;place-items:center;font-size:26px;margin-bottom:14px}
+  .info-card h3{font-size:18px;font-weight:800}
+  .info-card ul{margin-top:10px;padding-left:18px;color:var(--gray);font-size:14px}
+  .info-card li{margin-bottom:6px}
+
+  /* ---------- bottom CTA ---------- */
+  .cta-final{background:linear-gradient(135deg,var(--pink),#f58aa0);color:#fff;text-align:center}
+  .cta-final .sec-title{color:#fff}
+  .cta-final p{color:rgba(255,255,255,.92);margin-top:14px;font-size:17px}
+  .cta-final .btn{background:#fff;color:var(--green);margin-top:28px}
+  .cta-final .btn:hover{background:var(--green-soft)}
+
+  /* ---------- footer ---------- */
+  footer{background:#fff;border-top:1px solid #f1e4e8;padding:34px 0;text-align:center;color:var(--gray);font-size:13px}
+  footer .brand{justify-content:center;color:var(--ink);margin-bottom:10px;font-size:18px}
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width:1200px){
+    .container{max-width:100%}
+  }
+  @media (max-width:1024px){
+    .pad{padding:72px 0}
+    .hero-grid{grid-template-columns:1fr;gap:36px;padding:56px 0 64px}
+    .hero-video{aspect-ratio:16/9;max-width:640px;margin:0 auto;width:100%}
+    .hero-cta,.stats{justify-content:center}
+    .hero .hero-txt{text-align:center}
+    .hero p.lead{margin-left:auto;margin-right:auto}
+    .sol-grid,.spec-wrap,.love-wrap{grid-template-columns:1fr;gap:34px}
+    .love-flow{grid-template-columns:repeat(4,1fr)}
+    /* pricing → single column, sticky card drops into flow */
+    .buy-layout{grid-template-columns:1fr;gap:30px}
+    .buy-side{position:static;order:-1;max-width:520px;margin:0 auto;width:100%}
+    .side-card{display:flex;align-items:center;gap:20px;text-align:left}
+    .side-card .sc-body{flex:1}
+    .side-card img{margin:0;max-height:120px}
+    .grid4{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:768px){
+    .menu{display:none}
+    .nav-cta .btn{display:none}
+    .hamburger{display:flex}
+    .menu.open{display:flex;position:absolute;top:var(--header-h);left:0;right:0;flex-direction:column;
+      background:#fff;padding:16px 24px;gap:16px;border-bottom:1px solid #f1e4e8;box-shadow:var(--shadow)}
+    .pad{padding:56px 0}
+    .plans{grid-template-columns:1fr}
+    .grid3{grid-template-columns:1fr}
+    .info-grid{grid-template-columns:1fr}
+    .love-flow{grid-template-columns:repeat(2,1fr)}
+    .callouts{grid-template-columns:1fr 1fr}
+    .spec-item{padding:16px 18px}
+    .spec-item .n{font-size:26px}
+    .side-card{flex-direction:column;text-align:center}
+    .side-card img{margin:0 auto 14px}
+  }
+  @media (max-width:520px){
+    .container{padding:0 18px}
+    .grid4{grid-template-columns:1fr}
+    .love-flow{grid-template-columns:1fr 1fr}
+    .hero-cta{flex-direction:column;align-items:stretch}
+    .hero-cta .btn{width:100%}
+    .cta-final .btn{width:100%}
+    .flowline{gap:6px}
+    .flowline .step{padding:8px 14px;font-size:13px}
+    .flowline .arrow{font-size:16px}
+    .stat{min-width:100%}
+    .callouts{grid-template-columns:1fr}
+    .btn{width:100%}
+    .nav-cta{gap:0}
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. STICKY HEADER -->
+<header>
+  <div class="container nav">
+    <a href="#top" class="brand"><span class="paw">🐾</span>CAT TEASER WAND</a>
+    <ul class="menu" id="menu">
+      <li><a href="#about">專案內容</a></li>
+      <li><a href="#features">產品亮點</a></li>
+      <li><a href="#spec">規格展示</a></li>
+      <li><a href="#scenario">使用情境</a></li>
+      <li><a href="#pricing">方案選擇</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#pricing" class="btn">立即入手</a>
+      <button class="hamburger" id="hamburger" aria-label="選單">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- 2. HERO -->
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-video">
+        <video src="lp-assets/product_video.mp4" poster="lp-assets/scene_livingroom.png"
+               controls playsinline muted loop preload="metadata"></video>
+      </div>
+      <div class="hero-txt">
+        <span class="eyebrow">🐱 室內貓的互動神器</span>
+        <h1>揮一揮，立刻喚醒<br><span class="highlight">貓咪狩獵本能</span></h1>
+        <p class="lead">輕巧好揮動、柔軟毛球、長流蘇設計，讓每一次互動都更投入、更有趣。專為室內貓設計，幫牠把過剩的精力玩回來。</p>
+        <div class="hero-cta">
+          <a href="#pricing" class="btn btn-lg">立即入手 →</a>
+          <a href="#features" class="btn btn-ghost btn-lg">看產品亮點</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>40cm</b><span>好揮動總長</span></div>
+          <div class="stat"><b>10分鐘</b><span>每日高效放電</span></div>
+          <div class="stat"><b>4大</b><span>吸貓設計亮點</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PAIN POINTS -->
+<section class="pad" id="about">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">常見困擾</span>
+      <h2 class="sec-title">你家貓咪是不是也有這些狀況？</h2>
+      <p class="sec-sub">室內貓的精力沒地方發洩，久了不只情緒低落，還可能變成破壞行為。</p>
+    </div>
+    <div class="grid4" style="margin-top:48px">
+      <div class="pain-card">
+        <div class="ph"><img src="lp-assets/pain_bored.png" alt="整天沒精神的貓"></div>
+        <div class="tx"><span class="tag">狀況一</span><h3>整天沒精神</h3><p>缺乏刺激、活動量不足，趴著一動也不想動。</p></div>
+      </div>
+      <div class="pain-card">
+        <div class="ph"><img src="lp-assets/pain_scratch.png" alt="抓沙發的貓"></div>
+        <div class="tx"><span class="tag">狀況二</span><h3>精力無處發洩</h3><p>亂抓傢俱、破壞沙發，把家當成發洩場。</p></div>
+      </div>
+      <div class="pain-card">
+        <div class="ph"><img src="lp-assets/pain_night.png" alt="晚上暴衝的貓"></div>
+        <div class="tx"><span class="tag">狀況三</span><h3>晚上特別活躍</h3><p>夜半暴衝、跑酷吵鬧，影響全家睡眠。</p></div>
+      </div>
+      <div class="pain-card">
+        <div class="ph"><img src="lp-assets/pain_bored_toys.png" alt="對玩具沒興趣的貓"></div>
+        <div class="tx"><span class="tag">狀況四</span><h3>普通玩具玩一下就膩</h3><p>市售玩具吸引力不足，玩兩下就不理會。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SOLUTION -->
+<section class="solution pad">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">核心主張</span>
+      <h2 class="sec-title">不是普通玩具，<br>是讓貓咪<span class="highlight">真的想追</span>的逗貓棒</h2>
+      <p class="sec-sub">透過視覺與聽覺雙重刺激，模擬獵物動態，引導貓咪進入「觀察 → 追逐 → 跳躍 → 撲咬」的狩獵循環，玩得開心，同時減少壓力與焦慮。</p>
+    </div>
+    <div class="sol-grid">
+      <div class="sol-img">
+        <img src="lp-assets/product_main.png" alt="貓咪互動逗貓棒主圖">
+      </div>
+      <div>
+        <div class="callouts">
+          <div class="callout"><div class="ic">🎀</div><h4>柔軟毛球</h4><p>觸感柔和，吸引貓咪主動靠近與追逐。</p></div>
+          <div class="callout"><div class="ic">✋</div><h4>輕巧手柄</h4><p>好握好揮，長時間互動也不費力。</p></div>
+          <div class="callout"><div class="ic">🎏</div><h4>長流蘇設計</h4><p>擺真晃動感，激發狩獵本能與專注力。</p></div>
+          <div class="callout"><div class="ic">🔔</div><h4>鈴鐺點綴</h4><p>清脆聲響刺激聽覺，提升玩耍興趣。</p></div>
+        </div>
+        <div class="flowline">
+          <span class="step">觀察</span><span class="arrow">→</span>
+          <span class="step">追逐</span><span class="arrow">→</span>
+          <span class="step">跳躍</span><span class="arrow">→</span>
+          <span class="step">撲咬</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. FEATURES -->
+<section class="pad" id="features">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">產品亮點</span>
+      <h2 class="sec-title">貓咪一玩就上頭的 <span class="highlight">4 大亮點</span></h2>
+      <p class="sec-sub">從觸感、手感到聲音刺激，每個細節都為了讓互動更有效、更持久。</p>
+    </div>
+    <div class="grid4" style="margin-top:48px">
+      <div class="feat-card"><div class="badge">🎀</div><h3>柔軟毛球</h3><p>多顆毛球組成的花球造型，觸感柔和，主動勾起貓咪好奇心。</p></div>
+      <div class="feat-card"><div class="badge">✋</div><h3>輕巧手柄</h3><p>閃粉透亮握把，好揮好甩，長時間陪玩也不會手痠。</p></div>
+      <div class="feat-card"><div class="badge">🎏</div><h3>長流蘇設計</h3><p>約 20cm 長流蘇隨揮動飄擺，營造擬真獵物感，專注力拉滿。</p></div>
+      <div class="feat-card"><div class="badge">🔔</div><h3>鈴鐺點綴</h3><p>清脆鈴聲同步刺激聽覺，讓貓咪更難抗拒、越玩越投入。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. SPEC -->
+<section class="spec pad" id="spec">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">規格展示</span>
+      <h2 class="sec-title">多角度展示</h2>
+      <p class="sec-sub">尺寸 / 材質 / 多角度完整呈現，收到就是圖片上的模樣。</p>
+    </div>
+    <div class="spec-wrap">
+      <div class="spec-img">
+        <img src="lp-assets/product_detail.png" alt="逗貓棒多角度與尺寸展示">
+      </div>
+      <div class="spec-list">
+        <div class="spec-item"><div class="n">40cm</div><div class="l"><b>總長度</b><span>好揮動、好收納的理想長度</span></div></div>
+        <div class="spec-item"><div class="n">20cm</div><div class="l"><b>流蘇長度</b><span>長流蘇擺盪，增加互動樂趣</span></div></div>
+        <div class="spec-item"><div class="n">3 種</div><div class="l"><b>材質：塑膠 / 金屬 / 毛球</b><span>輕量耐玩，柔軟不刮手</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. SCENARIO -->
+<section class="pad" id="scenario">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">使用情境</span>
+      <h2 class="sec-title">每天 10 分鐘，<br>就是你和貓咪最期待的互動時間</h2>
+      <p class="sec-sub">不需要大空間，隨手一揮，就能把日常變成專屬於你們的放電時光。</p>
+    </div>
+    <div class="grid3" style="margin-top:48px">
+      <div class="scene-card">
+        <div class="ph"><img src="lp-assets/scene_livingroom.png" alt="客廳陪玩時光"></div>
+        <div class="tx"><span class="num">情境 01</span><h3>客廳陪玩時光</h3><p>下班回家，一起揮一揮，讓牠開心放電，也療癒你的一天。</p></div>
+      </div>
+      <div class="scene-card">
+        <div class="ph"><img src="lp-assets/scene_bedtime.png" alt="睡前放電時刻"></div>
+        <div class="tx"><span class="num">情境 02</span><h3>睡前放電時刻</h3><p>消耗精力，讓牠睡得更沉，你也能一夜好眠、不被夜襲。</p></div>
+      </div>
+      <div class="scene-card">
+        <div class="ph"><img src="lp-assets/scene_weekend.png" alt="週末親密互動"></div>
+        <div class="tx"><span class="num">情境 03</span><h3>週末親密互動</h3><p>輕鬆有趣的陪伴，釋放壓力也培養默契，感情更緊密。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. WHY CATS LOVE IT -->
+<section class="love pad">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">狩獵天性</span>
+      <h2 class="sec-title">讓貓咪追、跳、撲、咬，<br>把天性玩回來</h2>
+      <p class="sec-sub">一次完整的狩獵循環，就是最好的運動與情緒出口。</p>
+    </div>
+    <div class="love-wrap">
+      <div class="love-flow">
+        <div class="lf"><div class="ph"><img src="lp-assets/flow_lock.png" alt="鎖定目標"></div>
+          <div class="cap"><span>STEP 1</span><b>鎖定目標</b></div></div>
+        <div class="lf"><div class="ph"><img src="lp-assets/flow_chase.png" alt="快速追逐"></div>
+          <div class="cap"><span>STEP 2</span><b>快速追逐</b></div></div>
+        <div class="lf"><div class="ph"><img src="lp-assets/flow_jump.png" alt="高高跳躍"></div>
+          <div class="cap"><span>STEP 3</span><b>高高跳躍</b></div></div>
+        <div class="lf"><div class="ph"><img src="lp-assets/flow_capture.png" alt="成功捕獲"></div>
+          <div class="cap"><span>STEP 4</span><b>成功捕獲</b></div></div>
+      </div>
+      <div class="benefits">
+        <div class="benefit"><span class="dot">♥</span>釋放精力，減少破壞行為</div>
+        <div class="benefit"><span class="dot">♥</span>提升日常活動量</div>
+        <div class="benefit"><span class="dot">♥</span>滿足狩獵天性與好奇心</div>
+        <div class="benefit"><span class="dot">♥</span>增加人貓互動，培養親密關係</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 & 10. PRICING + RISK (two-column with sticky side card) -->
+<section class="pad" id="pricing">
+  <div class="container">
+    <div class="buy-layout">
+      <!-- MAIN -->
+      <div class="buy-main">
+        <span class="eyebrow">方案選擇</span>
+        <h2 class="sec-title">選擇適合你的組合 💗</h2>
+        <p class="sec-sub" style="margin-bottom:36px">單支自用、雙支多貓、或補充替換配件，都能找到最合適的入手方式。</p>
+
+        <div class="plans">
+          <div class="plan">
+            <h3>單支入門組</h3>
+            <div class="was">NT$ 390</div>
+            <div class="price">NT$ 290 <small>/ 組</small></div>
+            <ul>
+              <li>逗貓棒 × 1</li>
+              <li>柔軟毛球 + 長流蘇</li>
+              <li>鈴鐺點綴</li>
+              <li>適合單貓家庭入門</li>
+            </ul>
+            <a href="#" class="btn">選這組</a>
+          </div>
+
+          <div class="plan featured">
+            <span class="flag">🔥 最推薦</span>
+            <h3>雙支互動組</h3>
+            <div class="was">NT$ 780</div>
+            <div class="price">NT$ 520 <small>/ 組</small></div>
+            <ul>
+              <li>逗貓棒 × 2</li>
+              <li>輪流替換，保持新鮮感</li>
+              <li>適合多貓家庭</li>
+              <li>互動更持久有趣</li>
+            </ul>
+            <a href="#" class="btn">選這組</a>
+          </div>
+
+          <div class="plan">
+            <h3>替換配件組</h3>
+            <div class="was">NT$ 260</div>
+            <div class="price">NT$ 190 <small>/ 組</small></div>
+            <ul>
+              <li>毛球花球 + 流蘇 × 1</li>
+              <li>可替換設計</li>
+              <li>延長使用壽命</li>
+              <li>經濟又環保</li>
+            </ul>
+            <a href="#" class="btn">選這組</a>
+          </div>
+        </div>
+
+        <!-- 10. RISK / RETURN -->
+        <div style="margin-top:64px">
+          <span class="eyebrow">安心保障</span>
+          <h2 class="sec-title" style="font-size:clamp(22px,2.6vw,30px)">使用提醒與退換貨說明</h2>
+          <div class="info-grid">
+            <div class="info-card">
+              <div class="ic">⚠️</div>
+              <h3>使用提醒</h3>
+              <ul>
+                <li>請於飼主陪同下互動使用。</li>
+                <li>不使用時請收好，避免貓咪誤咬吞食流蘇。</li>
+                <li>如零件鬆脫或破損，請立即停止使用。</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <div class="ic">↩️</div>
+              <h3>退換貨規則</h3>
+              <ul>
+                <li>商品到貨 7 天內提供鑑賞退換。</li>
+                <li>非人為瑕疵可免費更換。</li>
+                <li>退回時請保持商品與包裝完整。</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <div class="ic">🧼</div>
+              <h3>清潔方式</h3>
+              <ul>
+                <li>毛球以清水輕拍，置陰涼處自然風乾。</li>
+                <li>手柄以乾布擦拭即可，避免浸泡。</li>
+                <li>定期檢查流蘇與鈴鐺是否牢固。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STICKY SIDE CARD -->
+      <aside class="buy-side">
+        <div class="side-card">
+          <img src="lp-assets/product_main.png" alt="貓咪互動逗貓棒">
+          <div class="sc-body">
+            <h4>貓咪互動逗貓棒</h4>
+            <div class="p">NT$ 290 起</div>
+            <p style="color:var(--gray);font-size:13px">柔軟毛球 · 長流蘇 · 鈴鐺點綴<br>喚醒狩獵本能，好揮不費力</p>
+            <a href="#" class="btn btn-lg">立即入手</a>
+            <p class="note">7 天鑑賞 · 瑕疵免費換</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 11. BOTTOM CTA -->
+<section class="cta-final pad-sm">
+  <div class="container center">
+    <h2 class="sec-title">現在就開始，陪牠玩得更投入</h2>
+    <p>一支小小的逗貓棒，帶來大大的快樂與陪伴。</p>
+    <a href="#pricing" class="btn btn-lg">立即入手 →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="brand" style="display:flex;gap:10px;align-items:center"><span class="paw" style="width:30px;height:30px;background:var(--pink);border-radius:50%;display:grid;place-items:center;color:#fff">🐾</span>CAT TEASER WAND</div>
+    <p>© 2026 CAT TEASER WAND · 讓每隻室內貓都玩得盡興。</p>
+  </div>
+</footer>
+
+<script>
+  // mobile menu toggle
+  var burger = document.getElementById('hamburger');
+  var menu = document.getElementById('menu');
+  burger.addEventListener('click', function(){ menu.classList.toggle('open'); });
+  menu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A') menu.classList.remove('open');
+  });
+</script>
+</body>
+</html>
